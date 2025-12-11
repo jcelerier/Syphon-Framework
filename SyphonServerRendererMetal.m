@@ -31,6 +31,9 @@
 #include <simd/simd.h>
 #include "SyphonServerMetalTypes.h"
 
+static const char g_syphonMetalShaders[] = {
+#embed "SyphonMetalShaders.metal"
+, 0};
 @implementation SyphonServerRendererMetal
 {
     id<MTLRenderPipelineState> _pipelineState;
@@ -42,11 +45,15 @@
     if( self )
     {
         NSError *error = NULL;
+
+        // Try loading from bundle first (for framework builds), fall back to default library (for static library builds)
         NSBundle *bundle = [NSBundle bundleForClass:[self class]];
-        id<MTLLibrary> defaultLibrary = [device newDefaultLibraryWithBundle:bundle error:&error];
-        if(error)
+        NSString *shaders = [NSString stringWithUTF8String:g_syphonMetalShaders];
+        id<MTLLibrary> defaultLibrary = [device newLibraryWithSource:shaders options:nil error:&error];
+        if(!defaultLibrary)
         {
             SYPHONLOG(@"Metal library could not be loaded:%@", error);
+            abort();
         }
         
         // Load the vertex/shader function from the library

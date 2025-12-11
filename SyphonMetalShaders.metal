@@ -28,8 +28,24 @@
  */
 
 #include <metal_stdlib>
-#include <simd/simd.h>
-#include "SyphonServerMetalTypes.h"
+
+typedef enum SYPHONVertexInputIndex
+{
+  SYPHONVertexInputIndexVertices     = 0,
+  SYPHONVertexInputIndexViewportSize =  1,
+} SYPHONVertexInputIndex;
+
+
+typedef enum SYPHONTextureIndex
+{
+  SYPHONTextureIndexZero = 0,
+} SYPHONTextureIndex;
+
+typedef struct
+{
+  vector_float2 position;
+  vector_float2 textureCoordinate;
+} SYPHONTextureVertex;
 
 using namespace metal;
 

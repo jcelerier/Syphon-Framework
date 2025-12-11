@@ -18,6 +18,8 @@ set(SYPHON_PUBLIC_HEADERS
   SyphonClientBase.h
   SyphonImage.h
   SyphonImageBase.h
+  SyphonMetalClient.h
+  SyphonMetalServer.h
   SyphonOpenGLClient.h
   SyphonOpenGLImage.h
   SyphonOpenGLServer.h
